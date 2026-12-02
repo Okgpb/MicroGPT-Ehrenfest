@@ -1,0 +1,24 @@
+{
+  "seed": 11,
+  "seeds": {
+    "initialization": 11,
+    "train": 100011,
+    "validation": 200011,
+    "test": 300011,
+    "shuffle": 400011,
+    "sampling": 500011
+  },
+  "length": 200,
+  "states_per_trajectory": 201,
+  "hashes": {
+    "train": "f9fd8183f46f1c64f545ce863a6bb0be00f2246f196fdb32f8d71f158217704a",
+    "validation": "cfcdd809df4d4ed7cf4dcead9e2e3eb4a03e821fa319cf6fad9a547658117540",
+    "test": "c542ff05a2a8b5ce8c73b1b13cbf07a3ca5ad48442a01043c2b9a5d465773e5d"
+  },
+  "counts": {
+    "train": 1000,
+    "validation": 128,
+    "test": 256
+  },
+  "generator": "PCG64, vectorized time-major draws, independent splits"
+}

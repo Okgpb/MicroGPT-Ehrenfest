@@ -1,0 +1,2447 @@
+{
+  "version": 1,
+  "mode": "formal",
+  "budget": {
+    "train": 1000,
+    "validation": 128,
+    "test": 256,
+    "histories_per_start": 32,
+    "history_length": 100,
+    "rollouts": 1000,
+    "horizons": [
+      100,
+      1000
+    ]
+  },
+  "unique_configurations": 40,
+  "training_runs": 120,
+  "rollout_tasks": 7620,
+  "sampled_transitions": 7620000000,
+  "architecture": {
+    "layers": 1,
+    "heads": 4,
+    "width": 16,
+    "mlp_width": 64,
+    "activation": "ReLU",
+    "normalization": "RMSNorm (epsilon 1e-5)",
+    "initial_std": 0.08,
+    "embeddings": "learned token and absolute position",
+    "output": "untied, full vocabulary"
+  },
+  "optimizer": {
+    "name": "Adam",
+    "lr": 0.01,
+    "betas": [
+      0.85,
+      0.99
+    ],
+    "eps": 1e-08,
+    "lr_schedule": "0.01 * (1 - zero_based_update / train_trajectories)"
+  },
+  "sequence_length_definition": "L transitions, L+1 states, L targets",
+  "training_positions": "Absolute positions reset to zero at each disjoint training window",
+  "evaluation_positions": "Absolute positions renumbered from zero in the rolling suffix",
+  "rollout": "Full vocabulary, inverse-CDF categorical, temperature 1, 1000 rows per batch",
+  "runs": [
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 10,
+      "start": 50,
+      "strategy": "variable_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 10,
+      "run_id": "N50_L10_start50_context-variable_C10_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 10000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 10,
+      "start": 50,
+      "strategy": "variable_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 10,
+      "run_id": "N50_L10_start50_context-variable_C10_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 10000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 10,
+      "start": 50,
+      "strategy": "variable_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 10,
+      "run_id": "N50_L10_start50_context-variable_C10_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 10000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 10,
+      "start": 50,
+      "strategy": "fixed_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L10_start50_context-fixed_C16_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 10000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 10,
+      "start": 50,
+      "strategy": "fixed_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L10_start50_context-fixed_C16_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 10000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 10,
+      "start": 50,
+      "strategy": "fixed_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L10_start50_context-fixed_C16_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 10000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 10,
+      "start": 40,
+      "strategy": "variable_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 10,
+      "run_id": "N50_L10_start40_context-variable_C10_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 10000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 10,
+      "start": 40,
+      "strategy": "variable_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 10,
+      "run_id": "N50_L10_start40_context-variable_C10_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 10000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 10,
+      "start": 40,
+      "strategy": "variable_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 10,
+      "run_id": "N50_L10_start40_context-variable_C10_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 10000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 10,
+      "start": 40,
+      "strategy": "fixed_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L10_start40_context-fixed_C16_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 10000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 10,
+      "start": 40,
+      "strategy": "fixed_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L10_start40_context-fixed_C16_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 10000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 10,
+      "start": 40,
+      "strategy": "fixed_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L10_start40_context-fixed_C16_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 10000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 10,
+      "start": 30,
+      "strategy": "variable_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 10,
+      "run_id": "N50_L10_start30_context-variable_C10_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 10000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 10,
+      "start": 30,
+      "strategy": "variable_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 10,
+      "run_id": "N50_L10_start30_context-variable_C10_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 10000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 10,
+      "start": 30,
+      "strategy": "variable_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 10,
+      "run_id": "N50_L10_start30_context-variable_C10_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 10000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 10,
+      "start": 30,
+      "strategy": "fixed_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L10_start30_context-fixed_C16_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 10000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 10,
+      "start": 30,
+      "strategy": "fixed_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L10_start30_context-fixed_C16_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 10000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 10,
+      "start": 30,
+      "strategy": "fixed_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L10_start30_context-fixed_C16_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 10000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 10,
+      "start": "uniform",
+      "strategy": "variable_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 10,
+      "run_id": "N50_L10_startuniform_context-variable_C10_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 10000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 10,
+      "start": "uniform",
+      "strategy": "variable_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 10,
+      "run_id": "N50_L10_startuniform_context-variable_C10_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 10000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 10,
+      "start": "uniform",
+      "strategy": "variable_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 10,
+      "run_id": "N50_L10_startuniform_context-variable_C10_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 10000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 10,
+      "start": "uniform",
+      "strategy": "fixed_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L10_startuniform_context-fixed_C16_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 10000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 10,
+      "start": "uniform",
+      "strategy": "fixed_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L10_startuniform_context-fixed_C16_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 10000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 10,
+      "start": "uniform",
+      "strategy": "fixed_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L10_startuniform_context-fixed_C16_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 10000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 10,
+      "start": 20,
+      "strategy": "variable_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 10,
+      "run_id": "N50_L10_start20_context-variable_C10_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 10000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 10,
+      "start": 20,
+      "strategy": "variable_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 10,
+      "run_id": "N50_L10_start20_context-variable_C10_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 10000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 10,
+      "start": 20,
+      "strategy": "variable_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 10,
+      "run_id": "N50_L10_start20_context-variable_C10_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 10000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 10,
+      "start": 20,
+      "strategy": "fixed_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L10_start20_context-fixed_C16_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 10000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 10,
+      "start": 20,
+      "strategy": "fixed_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L10_start20_context-fixed_C16_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 10000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 10,
+      "start": 20,
+      "strategy": "fixed_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L10_start20_context-fixed_C16_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 10000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 100,
+      "start": 50,
+      "strategy": "variable_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 100,
+      "run_id": "N50_L100_start50_context-variable_C100_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 100000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 100,
+      "start": 50,
+      "strategy": "variable_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 100,
+      "run_id": "N50_L100_start50_context-variable_C100_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 100000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 100,
+      "start": 50,
+      "strategy": "variable_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 100,
+      "run_id": "N50_L100_start50_context-variable_C100_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 100000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 100,
+      "start": 50,
+      "strategy": "fixed_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L100_start50_context-fixed_C16_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 100000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 100,
+      "start": 50,
+      "strategy": "fixed_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L100_start50_context-fixed_C16_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 100000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 100,
+      "start": 50,
+      "strategy": "fixed_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L100_start50_context-fixed_C16_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 100000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 100,
+      "start": 40,
+      "strategy": "variable_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 100,
+      "run_id": "N50_L100_start40_context-variable_C100_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 100000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 100,
+      "start": 40,
+      "strategy": "variable_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 100,
+      "run_id": "N50_L100_start40_context-variable_C100_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 100000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 100,
+      "start": 40,
+      "strategy": "variable_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 100,
+      "run_id": "N50_L100_start40_context-variable_C100_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 100000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 100,
+      "start": 40,
+      "strategy": "fixed_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L100_start40_context-fixed_C16_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 100000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 100,
+      "start": 40,
+      "strategy": "fixed_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L100_start40_context-fixed_C16_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 100000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 100,
+      "start": 40,
+      "strategy": "fixed_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L100_start40_context-fixed_C16_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 100000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 100,
+      "start": 30,
+      "strategy": "variable_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 100,
+      "run_id": "N50_L100_start30_context-variable_C100_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 100000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 100,
+      "start": 30,
+      "strategy": "variable_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 100,
+      "run_id": "N50_L100_start30_context-variable_C100_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 100000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 100,
+      "start": 30,
+      "strategy": "variable_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 100,
+      "run_id": "N50_L100_start30_context-variable_C100_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 100000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 100,
+      "start": 30,
+      "strategy": "fixed_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L100_start30_context-fixed_C16_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 100000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 100,
+      "start": 30,
+      "strategy": "fixed_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L100_start30_context-fixed_C16_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 100000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 100,
+      "start": 30,
+      "strategy": "fixed_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L100_start30_context-fixed_C16_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 100000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 100,
+      "start": "uniform",
+      "strategy": "variable_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 100,
+      "run_id": "N50_L100_startuniform_context-variable_C100_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 100000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 100,
+      "start": "uniform",
+      "strategy": "variable_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 100,
+      "run_id": "N50_L100_startuniform_context-variable_C100_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 100000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 100,
+      "start": "uniform",
+      "strategy": "variable_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 100,
+      "run_id": "N50_L100_startuniform_context-variable_C100_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 100000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 100,
+      "start": "uniform",
+      "strategy": "fixed_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L100_startuniform_context-fixed_C16_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 100000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 100,
+      "start": "uniform",
+      "strategy": "fixed_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L100_startuniform_context-fixed_C16_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 100000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 100,
+      "start": "uniform",
+      "strategy": "fixed_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L100_startuniform_context-fixed_C16_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 100000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 100,
+      "start": 20,
+      "strategy": "variable_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 100,
+      "run_id": "N50_L100_start20_context-variable_C100_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 100000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 100,
+      "start": 20,
+      "strategy": "variable_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 100,
+      "run_id": "N50_L100_start20_context-variable_C100_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 100000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 100,
+      "start": 20,
+      "strategy": "variable_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 100,
+      "run_id": "N50_L100_start20_context-variable_C100_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 100000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 100,
+      "start": 20,
+      "strategy": "fixed_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L100_start20_context-fixed_C16_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 100000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 100,
+      "start": 20,
+      "strategy": "fixed_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L100_start20_context-fixed_C16_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 100000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 100,
+      "start": 20,
+      "strategy": "fixed_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L100_start20_context-fixed_C16_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 100000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 1000,
+      "start": 50,
+      "strategy": "variable_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 1000,
+      "run_id": "N50_L1000_start50_context-variable_C1000_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 1000000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 1000,
+      "start": 50,
+      "strategy": "variable_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 1000,
+      "run_id": "N50_L1000_start50_context-variable_C1000_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 1000000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 1000,
+      "start": 50,
+      "strategy": "variable_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 1000,
+      "run_id": "N50_L1000_start50_context-variable_C1000_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 1000000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 1000,
+      "start": 50,
+      "strategy": "fixed_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L1000_start50_context-fixed_C16_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 1000000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 1000,
+      "start": 50,
+      "strategy": "fixed_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L1000_start50_context-fixed_C16_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 1000000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 1000,
+      "start": 50,
+      "strategy": "fixed_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L1000_start50_context-fixed_C16_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 1000000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 1000,
+      "start": 40,
+      "strategy": "variable_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 1000,
+      "run_id": "N50_L1000_start40_context-variable_C1000_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 1000000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 1000,
+      "start": 40,
+      "strategy": "variable_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 1000,
+      "run_id": "N50_L1000_start40_context-variable_C1000_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 1000000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 1000,
+      "start": 40,
+      "strategy": "variable_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 1000,
+      "run_id": "N50_L1000_start40_context-variable_C1000_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 1000000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 1000,
+      "start": 40,
+      "strategy": "fixed_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L1000_start40_context-fixed_C16_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 1000000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 1000,
+      "start": 40,
+      "strategy": "fixed_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L1000_start40_context-fixed_C16_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 1000000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 1000,
+      "start": 40,
+      "strategy": "fixed_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L1000_start40_context-fixed_C16_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 1000000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 1000,
+      "start": 30,
+      "strategy": "variable_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 1000,
+      "run_id": "N50_L1000_start30_context-variable_C1000_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 1000000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 1000,
+      "start": 30,
+      "strategy": "variable_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 1000,
+      "run_id": "N50_L1000_start30_context-variable_C1000_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 1000000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 1000,
+      "start": 30,
+      "strategy": "variable_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 1000,
+      "run_id": "N50_L1000_start30_context-variable_C1000_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 1000000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 1000,
+      "start": 30,
+      "strategy": "fixed_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L1000_start30_context-fixed_C16_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 1000000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 1000,
+      "start": 30,
+      "strategy": "fixed_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L1000_start30_context-fixed_C16_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 1000000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 1000,
+      "start": 30,
+      "strategy": "fixed_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L1000_start30_context-fixed_C16_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 1000000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 1000,
+      "start": "uniform",
+      "strategy": "variable_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 1000,
+      "run_id": "N50_L1000_startuniform_context-variable_C1000_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 1000000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 1000,
+      "start": "uniform",
+      "strategy": "variable_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 1000,
+      "run_id": "N50_L1000_startuniform_context-variable_C1000_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 1000000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 1000,
+      "start": "uniform",
+      "strategy": "variable_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 1000,
+      "run_id": "N50_L1000_startuniform_context-variable_C1000_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 1000000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 1000,
+      "start": "uniform",
+      "strategy": "fixed_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L1000_startuniform_context-fixed_C16_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 1000000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 1000,
+      "start": "uniform",
+      "strategy": "fixed_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L1000_startuniform_context-fixed_C16_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 1000000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 1000,
+      "start": "uniform",
+      "strategy": "fixed_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L1000_startuniform_context-fixed_C16_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 1000000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 1000,
+      "start": 20,
+      "strategy": "variable_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 1000,
+      "run_id": "N50_L1000_start20_context-variable_C1000_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 1000000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 1000,
+      "start": 20,
+      "strategy": "variable_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 1000,
+      "run_id": "N50_L1000_start20_context-variable_C1000_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 1000000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 1000,
+      "start": 20,
+      "strategy": "variable_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 1000,
+      "run_id": "N50_L1000_start20_context-variable_C1000_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 1000000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 1000,
+      "start": 20,
+      "strategy": "fixed_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L1000_start20_context-fixed_C16_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 1000000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 1000,
+      "start": 20,
+      "strategy": "fixed_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L1000_start20_context-fixed_C16_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 1000000
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 1000,
+      "start": 20,
+      "strategy": "fixed_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L1000_start20_context-fixed_C16_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 1000000
+    },
+    {
+      "experiment": 2,
+      "n": 100,
+      "length": 200,
+      "start": 100,
+      "strategy": "variable_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 200,
+      "run_id": "N100_L200_start100_context-variable_C200_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 200000
+    },
+    {
+      "experiment": 2,
+      "n": 100,
+      "length": 200,
+      "start": 100,
+      "strategy": "variable_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 200,
+      "run_id": "N100_L200_start100_context-variable_C200_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 200000
+    },
+    {
+      "experiment": 2,
+      "n": 100,
+      "length": 200,
+      "start": 100,
+      "strategy": "variable_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 200,
+      "run_id": "N100_L200_start100_context-variable_C200_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 200000
+    },
+    {
+      "experiment": 2,
+      "n": 100,
+      "length": 200,
+      "start": 100,
+      "strategy": "fixed_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N100_L200_start100_context-fixed_C16_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 200000
+    },
+    {
+      "experiment": 2,
+      "n": 100,
+      "length": 200,
+      "start": 100,
+      "strategy": "fixed_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N100_L200_start100_context-fixed_C16_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 200000
+    },
+    {
+      "experiment": 2,
+      "n": 100,
+      "length": 200,
+      "start": 100,
+      "strategy": "fixed_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N100_L200_start100_context-fixed_C16_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 200000
+    },
+    {
+      "experiment": 2,
+      "n": 100,
+      "length": 200,
+      "start": 80,
+      "strategy": "variable_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 200,
+      "run_id": "N100_L200_start80_context-variable_C200_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 200000
+    },
+    {
+      "experiment": 2,
+      "n": 100,
+      "length": 200,
+      "start": 80,
+      "strategy": "variable_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 200,
+      "run_id": "N100_L200_start80_context-variable_C200_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 200000
+    },
+    {
+      "experiment": 2,
+      "n": 100,
+      "length": 200,
+      "start": 80,
+      "strategy": "variable_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 200,
+      "run_id": "N100_L200_start80_context-variable_C200_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 200000
+    },
+    {
+      "experiment": 2,
+      "n": 100,
+      "length": 200,
+      "start": 80,
+      "strategy": "fixed_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N100_L200_start80_context-fixed_C16_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 200000
+    },
+    {
+      "experiment": 2,
+      "n": 100,
+      "length": 200,
+      "start": 80,
+      "strategy": "fixed_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N100_L200_start80_context-fixed_C16_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 200000
+    },
+    {
+      "experiment": 2,
+      "n": 100,
+      "length": 200,
+      "start": 80,
+      "strategy": "fixed_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N100_L200_start80_context-fixed_C16_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 200000
+    },
+    {
+      "experiment": 2,
+      "n": 100,
+      "length": 200,
+      "start": 60,
+      "strategy": "variable_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 200,
+      "run_id": "N100_L200_start60_context-variable_C200_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 200000
+    },
+    {
+      "experiment": 2,
+      "n": 100,
+      "length": 200,
+      "start": 60,
+      "strategy": "variable_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 200,
+      "run_id": "N100_L200_start60_context-variable_C200_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 200000
+    },
+    {
+      "experiment": 2,
+      "n": 100,
+      "length": 200,
+      "start": 60,
+      "strategy": "variable_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 200,
+      "run_id": "N100_L200_start60_context-variable_C200_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 200000
+    },
+    {
+      "experiment": 2,
+      "n": 100,
+      "length": 200,
+      "start": 60,
+      "strategy": "fixed_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N100_L200_start60_context-fixed_C16_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 200000
+    },
+    {
+      "experiment": 2,
+      "n": 100,
+      "length": 200,
+      "start": 60,
+      "strategy": "fixed_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N100_L200_start60_context-fixed_C16_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 200000
+    },
+    {
+      "experiment": 2,
+      "n": 100,
+      "length": 200,
+      "start": 60,
+      "strategy": "fixed_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N100_L200_start60_context-fixed_C16_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 200000
+    },
+    {
+      "experiment": 2,
+      "n": 100,
+      "length": 200,
+      "start": "uniform",
+      "strategy": "variable_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 200,
+      "run_id": "N100_L200_startuniform_context-variable_C200_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 200000
+    },
+    {
+      "experiment": 2,
+      "n": 100,
+      "length": 200,
+      "start": "uniform",
+      "strategy": "variable_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 200,
+      "run_id": "N100_L200_startuniform_context-variable_C200_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 200000
+    },
+    {
+      "experiment": 2,
+      "n": 100,
+      "length": 200,
+      "start": "uniform",
+      "strategy": "variable_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 200,
+      "run_id": "N100_L200_startuniform_context-variable_C200_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 200000
+    },
+    {
+      "experiment": 2,
+      "n": 100,
+      "length": 200,
+      "start": "uniform",
+      "strategy": "fixed_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N100_L200_startuniform_context-fixed_C16_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 200000
+    },
+    {
+      "experiment": 2,
+      "n": 100,
+      "length": 200,
+      "start": "uniform",
+      "strategy": "fixed_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N100_L200_startuniform_context-fixed_C16_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 200000
+    },
+    {
+      "experiment": 2,
+      "n": 100,
+      "length": 200,
+      "start": "uniform",
+      "strategy": "fixed_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N100_L200_startuniform_context-fixed_C16_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 200000
+    },
+    {
+      "experiment": 2,
+      "n": 100,
+      "length": 200,
+      "start": 40,
+      "strategy": "variable_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 200,
+      "run_id": "N100_L200_start40_context-variable_C200_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 200000
+    },
+    {
+      "experiment": 2,
+      "n": 100,
+      "length": 200,
+      "start": 40,
+      "strategy": "variable_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 200,
+      "run_id": "N100_L200_start40_context-variable_C200_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 200000
+    },
+    {
+      "experiment": 2,
+      "n": 100,
+      "length": 200,
+      "start": 40,
+      "strategy": "variable_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 200,
+      "run_id": "N100_L200_start40_context-variable_C200_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 200000
+    },
+    {
+      "experiment": 2,
+      "n": 100,
+      "length": 200,
+      "start": 40,
+      "strategy": "fixed_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N100_L200_start40_context-fixed_C16_seed11",
+      "seeds": {
+        "initialization": 11,
+        "train": 100011,
+        "validation": 200011,
+        "test": 300011,
+        "shuffle": 400011,
+        "sampling": 500011
+      },
+      "supervised_tokens": 200000
+    },
+    {
+      "experiment": 2,
+      "n": 100,
+      "length": 200,
+      "start": 40,
+      "strategy": "fixed_context",
+      "seed": 17,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N100_L200_start40_context-fixed_C16_seed17",
+      "seeds": {
+        "initialization": 17,
+        "train": 100017,
+        "validation": 200017,
+        "test": 300017,
+        "shuffle": 400017,
+        "sampling": 500017
+      },
+      "supervised_tokens": 200000
+    },
+    {
+      "experiment": 2,
+      "n": 100,
+      "length": 200,
+      "start": 40,
+      "strategy": "fixed_context",
+      "seed": 29,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N100_L200_start40_context-fixed_C16_seed29",
+      "seeds": {
+        "initialization": 29,
+        "train": 100029,
+        "validation": 200029,
+        "test": 300029,
+        "shuffle": 400029,
+        "sampling": 500029
+      },
+      "supervised_tokens": 200000
+    }
+  ]
+}

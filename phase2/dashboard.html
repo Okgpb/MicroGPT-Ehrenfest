@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MicroGPT–Ehrenfest · Phase 2</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: auto; max-width: 86rem; padding: 2.5rem clamp(1rem,4vw,4rem); color: #172b38;
+         background: #f7f9fa; font: 15px/1.55 system-ui, sans-serif; }
+  h1 { font-size: clamp(1.8rem,4vw,2.9rem); margin: 0; line-height: 1.18; }
+  h2 { margin: 1.8rem 0 .6rem; font-size: 1.2rem; }
+  a { color: #075b82; text-underline-offset: .17em; }
+  nav a { white-space: nowrap; }
+  .counts { display: grid; grid-template-columns: repeat(auto-fit,minmax(14rem,1fr)); gap: .8rem; }
+  .counts p { margin: .4rem 0; border: 1px solid #d4dfe4; padding: .75rem 1rem; background: white; }
+  .counts strong { display: block; font-size: 1.45rem; font-variant-numeric: tabular-nums; }
+  details { padding: .45rem 0; border-bottom: 1px solid #d4dfe4; }
+  summary { cursor: pointer; font-weight: 600; }
+  fieldset { display: flex; gap: .75rem; flex-wrap: wrap; padding: .75rem; margin: 0; border: 1px solid #d4dfe4; }
+  label { flex: 1 1 8rem; font-size: .82rem; }
+  select { width: 100%; margin-top: .25rem; padding: .35rem; color: inherit; background: white; border: 1px solid #a4b8c2; }
+  .scroller { overflow-x: auto; max-height: 40rem; border: 1px solid #d4dfe4; }
+  table { width: 100%; border-collapse: collapse; background: white; }
+  th, td { padding: .48rem .65rem; border-bottom: 1px solid #d4dfe4; text-align: left; }
+  th { position: sticky; top: 0; background: #e6eff3; }
+  tbody tr:nth-child(even) { background: #f4f8fa; }
+  .number { font-variant-numeric: tabular-nums; }
+  .links { min-width: 16rem; }
+  #pages button { margin: .25rem; padding: .4rem .65rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>MicroGPT–Ehrenfest · Phase 2</h1>
+  <p>Research results · {{MODE}}</p>
+  <div class="counts">
+    <p><strong>{{TRAINED}} / {{PLANNED}}</strong>Trained models</p>
+    <p><strong>{{CONDITIONAL}} / {{PLANNED}}</strong>Conditional evaluations</p>
+    <p><strong>{{ROLLOUTS}} / {{ROLLOUT_PLAN}}</strong>Model and test-start combinations</p>
+  </div>
+  <nav aria-label="Research files">{{ARTIFACTS}}</nav>
+</header>
+<main>
+  <section aria-labelledby="figure-title">
+    <h2 id="figure-title">Research figures</h2>
+    {{SECTIONS}}
+  </section>
+  <section aria-labelledby="browser-title">
+    <h2 id="browser-title">Conditional probabilities and rollouts by model</h2>
+    <fieldset id="filters" aria-label="Result filters"></fieldset>
+    <p id="match-count" aria-live="polite"></p>
+    <div class="scroller" tabindex="0" aria-label="Results table">
+      <table>
+        <thead><tr><th>Model</th><th>Status</th><th>History TV</th><th>Test start / T</th>
+          <th>Illegal rate</th><th>Terminal TV</th><th>Files</th></tr></thead>
+        <tbody id="results"></tbody>
+      </table>
+    </div>
+    <div id="pages" aria-label="Result pages"></div>
+  </section>
+</main>
+<script type="application/json" id="dataset">{{DATA}}</script>
+<script>
+  const models = JSON.parse(document.getElementById("dataset").textContent);
+  const filters = [
+    ["experiment", "Experiment"], ["n", "Balls N"], ["length", "Training L"],
+    ["start", "Training start"], ["strategy", "Context strategy"], ["context", "Context C"],
+    ["seed", "Seed"], ["testing_start", "Testing start"], ["horizon", "Horizon T"]
+  ];
+  const selections = {};
+  const size = 80;
+  let page = 0;
+  const fieldset = document.getElementById("filters");
+  for (const [key, label] of filters) {
+    const wrapper = document.createElement("label");
+    wrapper.textContent = label;
+    const field = document.createElement("select");
+    wrapper.append(field);
+    fieldset.append(wrapper);
+    selections[key] = field;
+    const plannedRollout = key === "testing_start" ? Array.from({length: Math.max(...models.map(m => m.n)) + 1}, (_, x) => x)
+                           : key === "horizon" ? {{HORIZON_OPTIONS}}
+                           : models.map(m => m[key]);
+    field.append(new Option("All", ""));
+    for (const value of [...new Set(plannedRollout)].sort((a, b) => String(a).localeCompare(String(b), undefined, {numeric:true}))) {
+      field.append(new Option(String(value).replaceAll("_", " "), value));
+    }
+    field.addEventListener("change", () => { page = 0; render(); });
+  }
+  const matches = (field, value) => selections[field].value === "" || selections[field].value === String(value);
+  const decimal = value => value == null ? "—" : Number(value).toFixed(3);
+  function cell(row, text, className = "") {
+    const td = row.insertCell();
+    td.textContent = text;
+    td.className = className;
+    return td;
+  }
+  function link(parent, label, href) {
+    if (parent.childNodes.length) parent.append(" · ");
+    const anchor = document.createElement("a");
+    anchor.href = href;
+    anchor.textContent = label;
+    parent.append(anchor);
+  }
+  function render() {
+    const selected = [];
+    for (const model of models) {
+      if (!filters.slice(0, 7).every(([field]) => matches(field, model[field]))) continue;
+      if (!selections.testing_start.value && !selections.horizon.value) {
+        selected.push([model, null]);
+      } else {
+        for (const walk of model.rollouts) {
+          if (matches("testing_start", walk.testing_start) && matches("horizon", walk.horizon)) {
+            selected.push([model, walk]);
+          }
+        }
+      }
+    }
+    const body = document.getElementById("results");
+    body.replaceChildren();
+    for (const [model, walk] of selected.slice(page * size, (page + 1) * size)) {
+      const row = body.insertRow();
+      cell(row, model.run_id);
+      cell(row, `Train ${model.training} · probe ${model.conditional} · ${model.rollout_starts_completed}/${model.rollout_starts_planned} starts`);
+      cell(row, decimal(model.balanced_tv), "number");
+      cell(row, walk ? `${walk.testing_start} / ${walk.horizon}` : "—", "number");
+      cell(row, decimal(walk?.illegal_transition_rate), "number");
+      cell(row, decimal(walk?.terminal_tv), "number");
+      const links = cell(row, "", "links");
+      if (model.training === "completed") {
+        link(links, "Training", model.href + "/training.json");
+        link(links, "Checkpoint", model.href + "/final.pt");
+        const key = model.run_id.replace(/_context-.+_seed/, "_seed");
+        link(links, "Data", "datasets/" + key + "/data.npz");
+      }
+      if (model.figures) {
+        link(links, "Curves", model.figures + "/conditional_curves.png");
+        link(links, "Coverage", model.figures + "/coverage.png");
+        link(links, "Matrices", model.figures + "/transition_matrices.png");
+        link(links, "Probabilities", model.href + "/conditional_probabilities.npz");
+      }
+      if (walk) {
+        link(links, "Trajectories", walk.href + "/trajectories.npz");
+        link(links, "Metrics", walk.href + "/metrics.json");
+      }
+    }
+    document.getElementById("match-count").textContent = selected.length === 0
+      ? "No completed results match these rollout filters."
+      : `Showing ${page * size + 1}–${Math.min((page + 1) * size, selected.length)} of ${selected.length} results`;
+    const pages = document.getElementById("pages");
+    pages.replaceChildren();
+    if (selected.length > size) {
+      for (const [text, direction, disabled] of [["Previous", -1, page === 0],
+        ["Next", 1, (page + 1) * size >= selected.length]]) {
+        const button = document.createElement("button");
+        button.textContent = text;
+        button.disabled = disabled;
+        button.addEventListener("click", () => { page += direction; render(); });
+        pages.append(button);
+      }
+    }
+  }
+  render();
+</script>
+</body>
+</html>

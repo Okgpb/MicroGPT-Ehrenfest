@@ -1,0 +1,398 @@
+{
+  "environment": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "cpu": "Intel(R) Core(TM) Ultra 7 255HX",
+    "logical_cpus": 20,
+    "ram": {
+      "total_bytes": 33786957824,
+      "available_bytes": 18391011328
+    },
+    "disk_free_bytes": 47345070080,
+    "python": "3.11.9",
+    "numpy": "2.2.6",
+    "matplotlib": "3.9.3",
+    "torch": "2.10.0+cu128",
+    "torch_threads": 2,
+    "cuda_available": true,
+    "cuda_runtime": "12.8",
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+      "free_bytes": 11578376192,
+      "total_bytes": 12792037376,
+      "capability": [
+        12,
+        0
+      ]
+    },
+    "driver": "616.92",
+    "device": "cuda",
+    "precision": "torch.float64"
+  },
+  "benchmarks": [
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 10,
+      "start": 50,
+      "strategy": "variable_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 10,
+      "run_id": "N50_L10_start50_context-variable_C10_seed11",
+      "seconds_per_update": 0.006748037500074133,
+      "estimated_seconds_per_full_start": 1.0985137006064178,
+      "train_peak_cuda_bytes": 17543168,
+      "causal_logit_max_abs_error": 1.1102230246251565e-16,
+      "rolling_logit_max_abs_error": 2.7755575615628914e-17,
+      "tolerance": 1e-10,
+      "rollout_samples": [
+        {
+          "context_tokens": 5,
+          "weighted_steps": 10,
+          "batch": 1000,
+          "seconds_per_step": 0.001178079999954207,
+          "peak_cuda_bytes": 20520448
+        },
+        {
+          "context_tokens": 10,
+          "weighted_steps": 990,
+          "batch": 1000,
+          "seconds_per_step": 0.0010977100006130057,
+          "peak_cuda_bytes": 23372288
+        }
+      ]
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 10,
+      "start": 50,
+      "strategy": "fixed_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L10_start50_context-fixed_C16_seed11",
+      "seconds_per_update": 0.00570644999970682,
+      "estimated_seconds_per_full_start": 1.1864003202237654,
+      "train_peak_cuda_bytes": 17782272,
+      "causal_logit_max_abs_error": 1.1102230246251565e-16,
+      "rolling_logit_max_abs_error": 1.1102230246251565e-16,
+      "tolerance": 1e-10,
+      "rollout_samples": [
+        {
+          "context_tokens": 8,
+          "weighted_steps": 16,
+          "batch": 1000,
+          "seconds_per_step": 0.001120000000082655,
+          "peak_cuda_bytes": 22333952
+        },
+        {
+          "context_tokens": 16,
+          "weighted_steps": 984,
+          "batch": 1000,
+          "seconds_per_step": 0.00118748000022606,
+          "peak_cuda_bytes": 26749952
+        }
+      ]
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 100,
+      "start": 50,
+      "strategy": "variable_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 100,
+      "run_id": "N50_L100_start50_context-variable_C100_seed11",
+      "seconds_per_update": 0.005602174999694398,
+      "estimated_seconds_per_full_start": 1.5052367499811226,
+      "train_peak_cuda_bytes": 21463552,
+      "causal_logit_max_abs_error": 2.220446049250313e-16,
+      "rolling_logit_max_abs_error": 1.1102230246251565e-16,
+      "tolerance": 1e-10,
+      "rollout_samples": [
+        {
+          "context_tokens": 13,
+          "weighted_steps": 25,
+          "batch": 1000,
+          "seconds_per_step": 0.001155760000256123,
+          "peak_cuda_bytes": 27983872
+        },
+        {
+          "context_tokens": 38,
+          "weighted_steps": 25,
+          "batch": 1000,
+          "seconds_per_step": 0.0015481099995668045,
+          "peak_cuda_bytes": 41478656
+        },
+        {
+          "context_tokens": 63,
+          "weighted_steps": 25,
+          "batch": 1000,
+          "seconds_per_step": 0.0036095399998885115,
+          "peak_cuda_bytes": 54979584
+        },
+        {
+          "context_tokens": 88,
+          "weighted_steps": 25,
+          "batch": 1000,
+          "seconds_per_step": 0.0036419500000192786,
+          "peak_cuda_bytes": 68779008
+        },
+        {
+          "context_tokens": 100,
+          "weighted_steps": 225,
+          "batch": 1000,
+          "seconds_per_step": 0.0011362999997800217,
+          "peak_cuda_bytes": 76135424
+        },
+        {
+          "context_tokens": 100,
+          "weighted_steps": 225,
+          "batch": 1000,
+          "seconds_per_step": 0.0010731700000178534,
+          "peak_cuda_bytes": 76135424
+        },
+        {
+          "context_tokens": 100,
+          "weighted_steps": 225,
+          "batch": 1000,
+          "seconds_per_step": 0.0023012400000880008,
+          "peak_cuda_bytes": 76135424
+        },
+        {
+          "context_tokens": 100,
+          "weighted_steps": 225,
+          "batch": 1000,
+          "seconds_per_step": 0.0010730800000601447,
+          "peak_cuda_bytes": 76135424
+        }
+      ]
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 100,
+      "start": 50,
+      "strategy": "fixed_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L100_start50_context-fixed_C16_seed11",
+      "seconds_per_update": 0.011140149999846471,
+      "estimated_seconds_per_full_start": 1.2182783999654931,
+      "train_peak_cuda_bytes": 18808832,
+      "causal_logit_max_abs_error": 1.1102230246251565e-16,
+      "rolling_logit_max_abs_error": 1.1102230246251565e-16,
+      "tolerance": 1e-10,
+      "rollout_samples": [
+        {
+          "context_tokens": 8,
+          "weighted_steps": 16,
+          "batch": 1000,
+          "seconds_per_step": 0.0015748800004075747,
+          "peak_cuda_bytes": 22337024
+        },
+        {
+          "context_tokens": 16,
+          "weighted_steps": 984,
+          "batch": 1000,
+          "seconds_per_step": 0.0012124799999583048,
+          "peak_cuda_bytes": 26753024
+        }
+      ]
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 1000,
+      "start": 50,
+      "strategy": "variable_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 1000,
+      "run_id": "N50_L1000_start50_context-variable_C1000_seed11",
+      "seconds_per_update": 0.01179615000000922,
+      "estimated_seconds_per_full_start": 2.0605500001693144,
+      "train_peak_cuda_bytes": 173714432,
+      "causal_logit_max_abs_error": 2.220446049250313e-16,
+      "rolling_logit_max_abs_error": 1.1102230246251565e-16,
+      "tolerance": 1e-10,
+      "rollout_samples": [
+        {
+          "context_tokens": 125,
+          "weighted_steps": 250,
+          "batch": 1000,
+          "seconds_per_step": 0.001109100000030594,
+          "peak_cuda_bytes": 114633216
+        },
+        {
+          "context_tokens": 375,
+          "weighted_steps": 250,
+          "batch": 1000,
+          "seconds_per_step": 0.001511410000239266,
+          "peak_cuda_bytes": 254114304
+        },
+        {
+          "context_tokens": 625,
+          "weighted_steps": 250,
+          "batch": 1000,
+          "seconds_per_step": 0.0024095500004477797,
+          "peak_cuda_bytes": 390632960
+        },
+        {
+          "context_tokens": 875,
+          "weighted_steps": 250,
+          "batch": 1000,
+          "seconds_per_step": 0.003212139999959618,
+          "peak_cuda_bytes": 527661568
+        }
+      ]
+    },
+    {
+      "experiment": 1,
+      "n": 50,
+      "length": 1000,
+      "start": 50,
+      "strategy": "fixed_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N50_L1000_start50_context-fixed_C16_seed11",
+      "seconds_per_update": 0.011761837499761896,
+      "estimated_seconds_per_full_start": 1.1641262396471574,
+      "train_peak_cuda_bytes": 28563968,
+      "causal_logit_max_abs_error": 1.1102230246251565e-16,
+      "rolling_logit_max_abs_error": 1.1102230246251565e-16,
+      "tolerance": 1e-10,
+      "rollout_samples": [
+        {
+          "context_tokens": 8,
+          "weighted_steps": 16,
+          "batch": 1000,
+          "seconds_per_step": 0.001207559999602381,
+          "peak_cuda_bytes": 22344192
+        },
+        {
+          "context_tokens": 16,
+          "weighted_steps": 984,
+          "batch": 1000,
+          "seconds_per_step": 0.0011634199996478855,
+          "peak_cuda_bytes": 26760192
+        }
+      ]
+    },
+    {
+      "experiment": 2,
+      "n": 100,
+      "length": 200,
+      "start": 100,
+      "strategy": "variable_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 200,
+      "run_id": "N100_L200_start100_context-variable_C200_seed11",
+      "seconds_per_update": 0.005412462499407411,
+      "estimated_seconds_per_full_start": 1.2827965000178665,
+      "train_peak_cuda_bytes": 34533888,
+      "causal_logit_max_abs_error": 2.220446049250313e-16,
+      "rolling_logit_max_abs_error": 0.0,
+      "tolerance": 1e-10,
+      "rollout_samples": [
+        {
+          "context_tokens": 25,
+          "weighted_steps": 50,
+          "batch": 1000,
+          "seconds_per_step": 0.001149019999866141,
+          "peak_cuda_bytes": 42720256
+        },
+        {
+          "context_tokens": 75,
+          "weighted_steps": 50,
+          "batch": 1000,
+          "seconds_per_step": 0.0011179999994055834,
+          "peak_cuda_bytes": 70170624
+        },
+        {
+          "context_tokens": 125,
+          "weighted_steps": 50,
+          "batch": 1000,
+          "seconds_per_step": 0.0012084199996024835,
+          "peak_cuda_bytes": 98159616
+        },
+        {
+          "context_tokens": 175,
+          "weighted_steps": 50,
+          "batch": 1000,
+          "seconds_per_step": 0.0011338899996189867,
+          "peak_cuda_bytes": 125628416
+        },
+        {
+          "context_tokens": 200,
+          "weighted_steps": 200,
+          "batch": 1000,
+          "seconds_per_step": 0.0012971900003321934,
+          "peak_cuda_bytes": 138587648
+        },
+        {
+          "context_tokens": 200,
+          "weighted_steps": 200,
+          "batch": 1000,
+          "seconds_per_step": 0.001302169999689795,
+          "peak_cuda_bytes": 139228160
+        },
+        {
+          "context_tokens": 200,
+          "weighted_steps": 200,
+          "batch": 1000,
+          "seconds_per_step": 0.0013612700000521726,
+          "peak_cuda_bytes": 138587648
+        },
+        {
+          "context_tokens": 200,
+          "weighted_steps": 200,
+          "batch": 1000,
+          "seconds_per_step": 0.0013010200003918727,
+          "peak_cuda_bytes": 139228160
+        }
+      ]
+    },
+    {
+      "experiment": 2,
+      "n": 100,
+      "length": 200,
+      "start": 100,
+      "strategy": "fixed_context",
+      "seed": 11,
+      "mode": "formal",
+      "context": 16,
+      "run_id": "N100_L200_start100_context-fixed_C16_seed11",
+      "seconds_per_update": 0.011420712499784713,
+      "estimated_seconds_per_full_start": 1.1014362399931998,
+      "train_peak_cuda_bytes": 21405184,
+      "causal_logit_max_abs_error": 2.220446049250313e-16,
+      "rolling_logit_max_abs_error": 0.0,
+      "tolerance": 1e-10,
+      "rollout_samples": [
+        {
+          "context_tokens": 8,
+          "weighted_steps": 16,
+          "batch": 1000,
+          "seconds_per_step": 0.0011534800003573764,
+          "peak_cuda_bytes": 22820864
+        },
+        {
+          "context_tokens": 16,
+          "weighted_steps": 984,
+          "batch": 1000,
+          "seconds_per_step": 0.0011005899999872782,
+          "peak_cuda_bytes": 27236864
+        }
+      ]
+    }
+  ],
+  "serial_formal_rollout_estimated_seconds": 9910.438240220617,
+  "serial_formal_training_estimated_seconds": 1043.819624974276,
+  "estimator": "Timed categorical step at 1000 rows on GPU or 128 on CPU. Excludes held-out scoring, state writes, compression, and figure generation."
+}

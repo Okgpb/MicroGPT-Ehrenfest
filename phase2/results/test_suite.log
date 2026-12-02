@@ -1,0 +1,23 @@
+test_causal_prefixes_and_lookup_on_both_sides_of_rollover (test_phase2.ContextAndModel.test_causal_prefixes_and_lookup_on_both_sides_of_rollover) ... ok
+test_cuda_float64_logits_and_gradients_match_phase1_cpu (test_phase2.ContextAndModel.test_cuda_float64_logits_and_gradients_match_phase1_cpu) ... ok
+test_exact_supervision_and_partial_tail (test_phase2.ContextAndModel.test_exact_supervision_and_partial_tail) ... ok
+test_resumed_weights_and_metrics_match (test_phase2.ContextAndModel.test_resumed_weights_and_metrics_match) ... ok
+test_shared_initialization_in_both_context_orderings (test_phase2.ContextAndModel.test_shared_initialization_in_both_context_orderings) ... ok
+test_token_weighted_gradient_and_exactly_one_adam_update (test_phase2.ContextAndModel.test_token_weighted_gradient_and_exactly_one_adam_update) ... ok
+test_compact_paths_keep_parity_at_formal_horizons (test_phase2.Evaluation.test_compact_paths_keep_parity_at_formal_horizons) ... ok
+test_cuda_graph_replays_eager_paths_across_starts_and_seeds (test_phase2.Evaluation.test_cuda_graph_replays_eager_paths_across_starts_and_seeds) ... ok
+test_illegal_jumps_parity_and_censoring (test_phase2.Evaluation.test_illegal_jumps_parity_and_censoring) ... ok
+test_phase1_entry_point_regression (test_phase2.Evaluation.test_phase1_entry_point_regression) ... ok
+test_teacher_force_matches_naive_rolling_reference (test_phase2.Evaluation.test_teacher_force_matches_naive_rolling_reference) ... ok
+test_unconstrained_sampling_continues (test_phase2.Evaluation.test_unconstrained_sampling_continues) ... ok
+test_undefined_coverage_and_boundary_tv (test_phase2.Evaluation.test_undefined_coverage_and_boundary_tv) ... ok
+test_formal_manifest_and_data_sharing (test_phase2.MathematicsAndData.test_formal_manifest_and_data_sharing) ... ok
+test_periodicity_stationarity_and_mean (test_phase2.MathematicsAndData.test_periodicity_stationarity_and_mean) ... ok
+test_status_retries_transient_windows_rename (test_phase2.MathematicsAndData.test_status_retries_transient_windows_rename) ... ok
+test_transition_matrix_and_boundaries (test_phase2.MathematicsAndData.test_transition_matrix_and_boundaries) ... ok
+test_uniform_support_and_matches_original_simulator (test_phase2.MathematicsAndData.test_uniform_support_and_matches_original_simulator) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 31.632s
+
+OK

@@ -1,0 +1,40 @@
+# Python bytecode, test caches, and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.venv/
+venv/
+.env
+.env.*
+
+# Transient files and local publication checkout
+*.tmp
+*.temp
+*.swp
+*.log
+.writer.lock
+/.phase2-publication/
+/phase2-excluded-files.txt
+
+# Phase 1 generated outputs
+/results_N*/
+/results_sweep/
+/research_results/
+/comparison/
+
+# Full local research archives
+*.npz
+*.npy
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Publish the formal text results, figures, and validation records
+/phase2/results/*
+!/phase2/results/formal/
+!/phase2/results/test_report.md
+!/phase2/results/test_suite.log

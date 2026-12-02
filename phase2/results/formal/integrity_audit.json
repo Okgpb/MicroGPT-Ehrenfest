@@ -1,0 +1,12 @@
+{
+  "verified_training": 120,
+  "verified_conditional": 120,
+  "verified_rollout_starts": 7620,
+  "verified_reference_starts": 152,
+  "checked_shared_pairs": 60,
+  "verified_prefix_splits": 90,
+  "verified_common_history_sets": 2,
+  "planned_models": 120,
+  "planned_rollout_starts": 7620,
+  "errors": []
+}

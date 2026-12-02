@@ -1,0 +1,5 @@
+{
+  "torch_dtype": "torch.float64",
+  "device_type": "cuda",
+  "allow_tf32": false
+}
