@@ -8,10 +8,10 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from phase2.model import initialize
-from phase2.protocol import array_hash, read_json, write_json, writer_lock
-from phase2.rollout import trajectory_metrics
-from phase2.training import ARCHITECTURE, OPTIMIZER, file_hash
+from core.model import initialize
+from core.common import array_hash, read_json, write_json, writer_lock
+from core.generation import trajectory_metrics
+from core.training import ARCHITECTURE, OPTIMIZER, file_hash
 from phase3.mixtures import build_data, describe
 from phase3.parity_analysis import summarize_starts
 from phase3.protocol import BUDGETS, RESULTS, manifest, manifest_record, refinements, run_dir

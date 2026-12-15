@@ -6,8 +6,8 @@ from pathlib import Path
 import shutil
 import subprocess
 
-from phase2.protocol import read_json, write_json
-from phase2.training import file_hash
+from core.common import read_json, write_json
+from core.training import file_hash
 from phase3.protocol import RESULTS
 from phase3.reporting import write_text
 
@@ -80,6 +80,8 @@ def main():
         raise ValueError(f"Checkout origin must be {REPOSITORY}")
     if git(checkout, "branch", "--show-current") != "main":
         raise ValueError("Select a publication checkout on main")
+    if not (checkout / "core" / "model.py").is_file():
+        raise ValueError("Merge the shared core into the publication checkout before publishing Phase 3")
     target = checkout / "phase3"
     files = sorted(release_files(root, manifest), key=lambda pair: pair[1].as_posix())
     file_list = sorted([f"phase3/{relative.as_posix()}" for _, relative in files] + ["phase3/PUBLISHED_FILES.txt"])

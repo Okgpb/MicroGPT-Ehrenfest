@@ -38,3 +38,14 @@ venv/
 !/phase2/results/formal/
 !/phase2/results/test_report.md
 !/phase2/results/test_suite.log
+
+# New shared-study local outputs
+/phase2a/results/
+/phase2b/results/
+/all_model_parameters/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.pt
+*.pth

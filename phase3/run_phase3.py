@@ -9,11 +9,11 @@ from time import perf_counter
 
 import torch
 
-from phase2.benchmark import inventory
-from phase2.model import PositionTokenLookup
-from phase2.protocol import SEEDS, read_json, write_json, writer_lock
-from phase2.rollout import cuda_sampler, rollout_dir, sample_start
-from phase2.training import load_final, train
+from core.environment import inventory
+from core.model import PositionTokenLookup
+from core.common import SEEDS, read_json, write_json, writer_lock
+from core.generation import cuda_sampler, rollout_dir, sample_start
+from core.training import load_final, train
 from phase3 import conditional, mixtures, rollout
 from phase3.parity_analysis import propose_refinements, threshold_analysis
 from phase3.protocol import BUDGETS, GRIDS, RESULTS, manifest, manifest_record, refinements, run_dir
@@ -222,7 +222,7 @@ def main():
     project = Path(__file__).resolve().parent.parent
     if root == project or (root.is_relative_to(project)
                            and root.relative_to(project).parts[0] in
-                           ("phase2", ".phase2-publication", "results_N6", "results_sweep")):
+                           ("phase2", "phase2a", "phase2b", ".phase2-publication", "results_N6", "results_sweep")):
         parser.error("Choose a dedicated Phase 3 output directory")
     if args.threads < 1 or (args.time_budget is not None and args.time_budget <= 0):
         parser.error("Thread count and time budget must be positive")

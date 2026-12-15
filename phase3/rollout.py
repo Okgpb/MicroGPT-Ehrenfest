@@ -5,8 +5,8 @@ from time import perf_counter
 
 import numpy as np
 
-from phase2.protocol import array_hash, read_json, save_npz, write_json
-from phase2.rollout import rollout_dir, trajectory_metrics
+from core.common import array_hash, read_json, save_npz, write_json
+from core.generation import rollout_dir, trajectory_metrics
 from phase3.random_walks import law, sample_paths, wrong_parity
 
 

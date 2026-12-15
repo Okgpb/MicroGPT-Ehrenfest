@@ -5,9 +5,9 @@ from time import perf_counter
 import numpy as np
 import torch
 
-from phase2.conditional import coverage, directions, finite
-from phase2.model import PositionTokenLookup
-from phase2.protocol import read_json, save_npz, write_json
+from core.diagnostics import coverage, directions, finite
+from core.model import PositionTokenLookup
+from core.common import read_json, save_npz, write_json
 from phase3.mixtures import common_histories
 from phase3.random_walks import law
 

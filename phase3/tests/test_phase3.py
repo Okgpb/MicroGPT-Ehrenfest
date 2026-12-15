@@ -7,18 +7,18 @@ import unittest
 import numpy as np
 import torch
 
-from ehrenfest import EhrenfestModel
-from phase2.model import PositionTokenLookup, initialize
-from phase2.protocol import BUDGETS as PHASE2_BUDGETS, Budget, sample_paths as phase2_paths
-from phase2.rollout import generate, trajectory_metrics
-from phase2.training import load_final, train
+from core.random_walk import EhrenfestModel
+from core.model import PositionTokenLookup, initialize
+from core.common import Budget
+from core.generation import generate, trajectory_metrics
+from core.training import load_final, train
 from phase3.conditional import matched_positions, probability_metrics, teacher_force
 from phase3.mixtures import build_data, describe
 from phase3.parity_analysis import propose_refinements, summarize_starts, threshold_analysis
 from phase3.protocol import BUDGETS, GRIDS, manifest, manifest_record, run_dir
 from phase3.random_walks import ReflectedWalk, law, sample_paths, wrong_parity
 from phase3.rollout import parity_residual
-from research import MicroGPT
+from tests.reference_microgpt import MicroGPT
 
 
 class WalkMathematics(unittest.TestCase):
@@ -53,11 +53,7 @@ class WalkMathematics(unittest.TestCase):
         self.assertGreater(ReflectedWalk(50, 95).expected_occupancy(25, 1000)[-1], 48.9)
         self.assertLess(ReflectedWalk(50, 5).expected_occupancy(25, 1000)[-1], 1.1)
 
-    def test_simulator_respects_true_law_and_ehrenfest_matches_phase2(self):
-        starts = np.arange(51)
-        options = (starts, 100, np.random.default_rng(123))
-        np.testing.assert_array_equal(sample_paths(EhrenfestModel(50), *options),
-                                      phase2_paths(50, starts, 100, np.random.default_rng(123)))
+    def test_simulator_respects_true_law(self):
         chain = ReflectedWalk(50, 25)
         states = sample_paths(chain, np.full(20_000, 25), 10, np.random.default_rng(999))
         self.assertTrue(np.all(chain.transition_matrix()[states[:, :-1], states[:, 1:]] > 0))
@@ -73,7 +69,7 @@ class Designs(unittest.TestCase):
         self.assertEqual(meta["planned_runs"], 201)
         self.assertEqual(meta["planned_rollouts"], 10_251)
         self.assertEqual(meta["planned_transitions"], 10_251_000_000)
-        self.assertEqual(BUDGETS["formal"], PHASE2_BUDGETS["formal"])
+        self.assertEqual(BUDGETS["formal"], Budget(1000, 128, 256, 32, 100, 1000, (100, 1000)))
         self.assertEqual(len({r.key for r in runs}), 201)
         shared = [r for r in runs if len(r.study_groups) == 2]
         self.assertEqual([r.seed for r in shared], [11, 17, 29])

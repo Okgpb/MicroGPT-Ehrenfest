@@ -2,8 +2,8 @@
 
 import numpy as np
 
-from phase2.conditional import coverage
-from phase2.protocol import array_hash, read_json, save_npz, write_json
+from core.diagnostics import coverage
+from core.common import array_hash, read_json, save_npz, write_json
 from phase3.random_walks import law, sample_paths
 
 

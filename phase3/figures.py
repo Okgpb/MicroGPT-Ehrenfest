@@ -7,7 +7,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from phase2.figures import save
+from core.output import save
 from phase3.protocol import BUDGETS, GRIDS, run_dir
 
 

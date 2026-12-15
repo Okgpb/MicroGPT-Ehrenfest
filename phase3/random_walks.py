@@ -4,7 +4,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from ehrenfest import EhrenfestModel
+from core.random_walk import EhrenfestModel
 
 
 @dataclass(frozen=True)

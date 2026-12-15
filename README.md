@@ -1,3 +1,7 @@
+# Shared MicroGPT experiments
+
+See [shared integration guide](SHARED_INTEGRATION.md) for Phase 2A, Phase 2B, Phase 3, shared core, and test commands. Historical documentation follows.
+
 # Ehrenfest MicroGPT experiment
 
 Run in VS Code terminal:

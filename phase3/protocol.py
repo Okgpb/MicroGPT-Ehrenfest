@@ -3,7 +3,7 @@
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-from phase2.protocol import Budget, SEEDS, read_json
+from core.common import Budget, SEEDS, read_json
 
 
 RESULTS = Path(__file__).with_name("results")
@@ -110,7 +110,7 @@ def manifest(mode, additions=()):
 def manifest_record(mode, runs, additions):
     base = manifest(mode)
     budget = BUDGETS[mode]
-    from phase2.training import ARCHITECTURE, OPTIMIZER
+    from core.training import ARCHITECTURE, OPTIMIZER
 
     return {"protocol_version": VERSION, "mode": mode, "precision": "float64", "temperature": 1,
             "budget": {**asdict(budget), "horizons": list(budget.horizons)},
