@@ -11,7 +11,7 @@ import torch
 from core.model import initialize
 from core.common import array_hash, read_json, write_json, writer_lock
 from core.generation import trajectory_metrics
-from core.training import ARCHITECTURE, OPTIMIZER, file_hash
+from core.training import architecture_for, OPTIMIZER, file_hash
 from phase3.mixtures import build_data, describe
 from phase3.parity_analysis import summarize_starts
 from phase3.protocol import BUDGETS, RESULTS, manifest, manifest_record, refinements, run_dir
@@ -86,7 +86,7 @@ def check_training(directory, run, budget, training):
     require(training["config"] == run.record() and training["precision"] == "torch.float64"
             and training["supervised_tokens"] == budget.train * run.length
             and training["updates"] == budget.train and len(training["history"]) == budget.train
-            and training["architecture"] == ARCHITECTURE and training["optimizer_config"] == OPTIMIZER,
+            and training["architecture"] == architecture_for(run) and training["optimizer_config"] == OPTIMIZER,
             "Training protocol differs")
     final = directory / "final.pt"
     require(file_hash(final) == training["checkpoint_sha256"], "Checkpoint digest differs")

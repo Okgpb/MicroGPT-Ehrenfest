@@ -18,7 +18,7 @@ class MicroGPT(nn.Module):
             raise ValueError("n must be a positive integer")
         if not isinstance(context, int) or context < 1:
             raise ValueError("context must be a positive integer")
-        if width % 4:
+        if not isinstance(width, int) or width <= 0 or width % 4:
             raise ValueError("width must be divisible by four")
         self.n, self.width, self.context = n, width, context
         self.wte = nn.Embedding(n + 1, width)
@@ -65,9 +65,10 @@ def initialize(run, device, dtype):
     """Preserve the established seeded initialization and parameter names."""
     with torch.random.fork_rng(devices=[]):
         torch.random.default_generator.manual_seed(run.seeds["initialization"])
-        canonical = MicroGPT(run.n, context=max(16, run.length))
+        width = getattr(run, "width", 16)
+        canonical = MicroGPT(run.n, width=width, context=max(16, run.length))
         if run.context != canonical.context:
-            net = MicroGPT(run.n, context=run.context)
+            net = MicroGPT(run.n, width=width, context=run.context)
             state = canonical.state_dict()
             state["wpe.weight"] = state["wpe.weight"][:run.context]
             net.load_state_dict(state)

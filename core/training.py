@@ -21,6 +21,14 @@ OPTIMIZER = {"name": "Adam", "lr": 0.01, "betas": [0.85, 0.99], "eps": 1e-8,
              "lr_schedule": "0.01 * (1 - zero_based_update / train_trajectories)"}
 
 
+def architecture_for(run):
+    """Legacy protocols retain their original checkpoint dictionary."""
+    if not hasattr(run, "width"):
+        return ARCHITECTURE.copy()
+    return {**ARCHITECTURE, "width": run.width, "head_dim": run.width // 4,
+            "mlp_width": 4 * run.width}
+
+
 def windows(paths, context):
     """Full windows batched together, then an optional shorter tail."""
     length = paths.shape[-1] - 1
@@ -75,21 +83,27 @@ def load_final(directory, run, metadata, device, dtype):
         raise ValueError(f"Checkpoint checksum mismatch in {directory}")
     saved = torch.load(path, map_location="cpu", weights_only=True)
     if (saved["config"] != run.record() or saved["data_hashes"] != metadata["hashes"]
+            or saved["architecture"] != architecture_for(run)
+            or record["architecture"] != architecture_for(run) or record["config"] != run.record()
             or saved["precision"] != str(dtype) or saved["version"] != PROTOCOL_VERSION
             or saved["step"] != metadata["counts"]["train"]):
         raise ValueError(f"Checkpoint metadata mismatch in {directory}")
-    model = Phase2GPT(run.n, context=run.context).to(device=device, dtype=dtype)
+    model = Phase2GPT(run.n, width=getattr(run, "width", 16), context=run.context).to(device=device, dtype=dtype)
     model.load_state_dict(saved["model"])
     return model.eval()
 
 
 def train(directory, run, budget, data, metadata, device, dtype, environment, *, max_updates=None):
     if (directory / "training.json").exists():
-        return read_json(directory / "training.json")
+        previous = read_json(directory / "training.json")
+        if (previous["config"] != run.record() or previous["architecture"] != architecture_for(run)
+                or previous["data_hashes"] != metadata["hashes"] or previous["precision"] != str(dtype)):
+            raise ValueError(f"Incompatible completed training in {directory}")
+        return previous
     signature = {"version": PROTOCOL_VERSION, "config": run.record(),
                  "data_hashes": metadata["hashes"], "precision": str(dtype),
                  "budget": asdict(budget), "device_type": device.type,
-                 "architecture": ARCHITECTURE, "optimizer_config": OPTIMIZER}
+                 "architecture": architecture_for(run), "optimizer_config": OPTIMIZER}
     net = initialize(run, device, dtype)
     params = sum(p.numel() for p in net.parameters())
     trainable = sum(p.numel() for p in net.parameters() if p.requires_grad)
