@@ -23,7 +23,7 @@ def build_data(run, budget):
         selected[order_rng.permutation(count)[:alternative]] = True
         candidates = (np.full(count, run.n - 1) if run.component == "odd"
                       else start_rng.integers(run.n + 1, size=count))
-        starts = np.where(selected, candidates, run.n)
+        starts = np.where(selected, candidates, getattr(run, "fixed_start", run.n))
         data[split] = sample_paths(chain, starts, run.length, walk_rng)
         membership[split] = selected
     return data, membership
