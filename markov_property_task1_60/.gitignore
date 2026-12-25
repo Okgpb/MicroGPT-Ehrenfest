@@ -1,0 +1,12 @@
+inputs/
+tmp/
+*.zip
+results/
+figures/
+dashboard.html
+report.html
+report.md
+fixed20_five/*.csv
+fixed20_five/*.png
+fixed20_five/*.pdf
+fixed20_five/*.npz

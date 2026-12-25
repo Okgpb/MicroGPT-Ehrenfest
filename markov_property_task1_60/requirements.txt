@@ -1,0 +1,5 @@
+torch==2.10.0
+numpy==2.2.6
+pandas==2.2.2
+matplotlib==3.9.3
+markdown-it-py==4.0.0
